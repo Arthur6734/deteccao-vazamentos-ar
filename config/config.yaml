@@ -1,0 +1,45 @@
+# Configuração única do pipeline.
+# Todos os valores abaixo são lidos pelo código (nenhum valor "escondido" no script).
+
+dados:
+  arquivo: "data/raw/vazao_ar_desbobinador.csv.gz"
+  separador: ";"
+  coluna_tempo: "timestamp"
+  coluna_vazao: "vazao_ar_lpm"
+  coluna_velocidade: "velocidade_linha_m_min"
+  prefixo_etapa: "etapa_"          # colunas etapa_01 ... etapa_12 (0/1)
+
+filtros:
+  velocidade_minima: 250           # m/min; abaixo disso a linha não está em produção (mesmo critério do CLP)
+
+divisao:
+  # Divisão cronológica: treino no passado, teste no futuro.
+  # Tudo que é "aprendido" (mediana, MAD, modelo, limiar) usa só o treino.
+  # A validação serve só para escolher limiares (sem olhar o teste).
+  inicio_validacao: "2025-07-16 00:00:00"
+  inicio_teste: "2025-07-17 00:00:00"
+
+baseline:
+  min_amostras_etapa: 300          # etapas com menos amostras no treino não são avaliadas
+  mad_minimo: 0.5                  # L/min; evita limiar zero em etapas muito estáveis (igual ao CLP)
+
+regra_mad:                         # mesmos parâmetros do bloco de alarme do CLP
+  k_alerta: 4.0
+  k_critico: 6.0
+  t_alerta_s: 3
+  t_critico_s: 5
+  limite_absoluto_critico: 20.0    # L/min de desvio
+  usar_limite_absoluto: true
+  liberacao_s: 2                   # segundos sem alarme para encerrar o evento
+  cooldown_s: 30                   # segundos de espera antes de abrir novo evento
+
+isolation_forest:
+  n_estimators: 300
+  max_samples: "auto"
+  random_state: 42
+  quantil_limiar: 0.01             # limiar = quantil 1% dos scores NO TREINO (não impõe taxa no teste)
+  janelas_s: {media: 10, desvio: 30, zscore: 60}
+  min_consecutivas: 3
+
+eventos:
+  juntar_se_intervalo_ate_s: 10    # eventos separados por até 10 s (tempo real) viram um só (Isolation Forest)

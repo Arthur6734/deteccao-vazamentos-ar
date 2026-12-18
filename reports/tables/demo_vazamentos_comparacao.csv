@@ -1,0 +1,14 @@
+metodo;parametro;acaso_%;det_%_+5;det_%_+10;det_%_+20;falsos_por_hora
+isolation_forest;q=0.0002;0.0;0.0;0.0;8.9;0.0
+isolation_forest;q=0.0005;0.0;0.0;0.0;10.0;0.0
+isolation_forest;q=0.001;1.1;1.1;4.4;14.4;0.1
+isolation_forest;q=0.002;5.6;5.6;12.2;17.8;0.8
+isolation_forest;q=0.01;13.3;22.2;41.1;100.0;1.6
+isolation_forest;q=0.005;12.2;13.3;22.2;27.8;1.7
+limite_etapa_clp;k=12;12.2;12.2;12.2;28.9;1.6
+limite_etapa_clp;k=10;12.2;12.2;13.3;92.2;1.7
+limite_etapa_clp;k=8;12.2;13.3;65.6;96.7;1.7
+limite_etapa_clp;k=6;13.3;75.6;93.3;100.0;2.1
+limite_etapa_clp;k=5;37.8;92.2;98.9;100.0;9.4
+limite_etapa_clp;k=4;83.3;97.8;100.0;100.0;30.0
+limite_etapa_clp;k=3;95.6;100.0;100.0;100.0;62.7

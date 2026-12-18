@@ -1,0 +1,13 @@
+# Arquivos que NÃO vão para o GitHub
+# (no .gitignore, comentários só valem em linha própria)
+
+# Mapa entre nomes reais e anônimos das etapas (confidencial)
+privado/
+
+# Intermediários e arquivos do ambiente
+data/processed/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.venv/
+.vscode/

@@ -1,0 +1,5 @@
+metodo;conjunto;horas_producao;eventos;eventos_por_hora_producao;pct_tempo_em_alarme;duracao_mediana_s;residuo_max_mediano_lpm
+regra_mad;treino;63.8;4004;62.76;10.427;4.0;17.0
+regra_mad;teste;58.4;3743;64.05;8.219;4.0;18.0
+isolation_forest;treino;63.8;167;2.62;0.776;4.0;40.0
+isolation_forest;teste;58.4;88;1.51;0.728;17.5;330.5
