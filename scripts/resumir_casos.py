@@ -18,7 +18,9 @@ def main() -> None:
     # Junta os arquivos de cada caso numa tabela só
     parts = [pd.read_csv(TABLES / f"casos_detalhe_{c}.csv", sep=";") for c in CASES]
     detail = pd.concat(parts, ignore_index=True)
-    detail.to_csv(TABLES / "casos_detalhe.csv", sep=";", index=False)
+    # 6 casas decimais e quebra de linha "\n": o arquivo sai igual no Windows e no Linux
+    detail.to_csv(TABLES / "casos_detalhe.csv", sep=";", index=False,
+                  float_format="%.6f", lineterminator="\n")
 
     # Porcentagens, tamanhos e tempos: média dos sorteios.
     # Contagens (VP, FN, FP e janelas): soma dos sorteios.
@@ -43,7 +45,7 @@ def main() -> None:
     pr, rc = summary["precisao"], summary["recall"]
     summary["f1"] = (2 * pr * rc / (pr + rc)).fillna(0)
 
-    summary.round(3).to_csv(TABLES / "casos_resumo.csv", sep=";", index=False)
+    summary.round(3).to_csv(TABLES / "casos_resumo.csv", sep=";", index=False, lineterminator="\n")
     print(summary.round(3).to_string())
 
 

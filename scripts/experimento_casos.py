@@ -148,8 +148,12 @@ def main() -> None:
         infos.append(info)
         print(info, flush=True)
     tag = "_".join(only) if only else "todos"
-    pd.DataFrame(all_rows).to_csv(TABLES / f"casos_detalhe_{tag}.csv", sep=";", index=False)
-    pd.DataFrame(infos).to_csv(TABLES / f"casos_info_{tag}.csv", sep=";", index=False)
+    # 6 casas decimais e quebra de linha "\n": o arquivo sai igual no Windows e no Linux
+    # (diferenças minúsculas de arredondamento entre sistemas não aparecem)
+    pd.DataFrame(all_rows).to_csv(TABLES / f"casos_detalhe_{tag}.csv", sep=";", index=False,
+                                  float_format="%.6f", lineterminator="\n")
+    pd.DataFrame(infos).to_csv(TABLES / f"casos_info_{tag}.csv", sep=";", index=False,
+                               lineterminator="\n")
 
 
 if __name__ == "__main__":
