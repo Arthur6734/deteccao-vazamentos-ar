@@ -1,0 +1,2 @@
+# Arquivos de texto sempre com quebra de linha LF, no Windows e no Linux
+* text=auto eol=lf
